@@ -37,6 +37,7 @@ export const PeatwiseLogo: React.FC<PeatwiseLogoProps> = ({
         <path
           d="M12.2 22.8C14.6 21.2 17.3 21.2 20 22.8C22.7 24.4 25.4 24.4 27.8 22.8V23.4C27.8 27.0 24.3 30 20 30C15.7 30 12.2 27.0 12.2 23.4V22.8Z"
           fill={waterColor}
+          className="animate-water-bob"
         />
         <path
           d="M20 13.5V22.5"

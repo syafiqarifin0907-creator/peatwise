@@ -130,7 +130,8 @@ export const BlockDetailView: React.FC<BlockDetailViewProps> = ({
         {/* Kartu kondisi */}
         <section
           aria-label="Kartu kondisi blok"
-          className="lg:col-span-5 xl:col-span-4 bg-white rounded-2xl border border-neutral-200 p-5 sm:p-6"
+          style={{ animationDelay: '40ms' }}
+          className="lg:col-span-5 xl:col-span-4 bg-white rounded-2xl border border-neutral-200 p-5 sm:p-6 animate-card-enter"
         >
           <h2 className="text-lg font-bold text-ink mb-4">Kondisi Saat Ini</h2>
 
@@ -242,7 +243,8 @@ export const BlockDetailView: React.FC<BlockDetailViewProps> = ({
         {/* Grafik 14 hari + prediksi + batas 0,4 m */}
         <section
           aria-label="Grafik muka air"
-          className="lg:col-span-7 xl:col-span-8 bg-white rounded-2xl border border-neutral-200 p-5 sm:p-6"
+          style={{ animationDelay: '110ms' }}
+          className="lg:col-span-7 xl:col-span-8 bg-white rounded-2xl border border-neutral-200 p-5 sm:p-6 animate-card-enter"
         >
           <div className="mb-4">
             <h2 className="text-lg font-bold text-ink">

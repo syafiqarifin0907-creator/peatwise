@@ -183,7 +183,10 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ blocks, logs }) => {
 
       {/* Evaluation Metric Cards */}
       <section aria-label="Ringkasan evaluasi model" className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white rounded-2xl border border-neutral-200 p-5">
+        <div
+          className="bg-white rounded-2xl border border-neutral-200 p-5 animate-card-enter hover-lift"
+          style={{ animationDelay: '0ms' }}
+        >
           <p className="text-sm font-semibold text-neutral-600">
             Selisih prediksi dengan pengukuran
           </p>
@@ -195,7 +198,10 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ blocks, logs }) => {
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl border border-neutral-200 p-5">
+        <div
+          className="bg-white rounded-2xl border border-neutral-200 p-5 animate-card-enter hover-lift"
+          style={{ animationDelay: '60ms' }}
+        >
           <p className="text-sm font-semibold text-neutral-600">
             Hari muka air rentang ideal
           </p>
@@ -205,7 +211,10 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ blocks, logs }) => {
           <p className="mt-1 text-xs text-neutral-500">{idealDaysStats.subtitle}</p>
         </div>
 
-        <div className="bg-white rounded-2xl border border-neutral-200 p-5">
+        <div
+          className="bg-white rounded-2xl border border-neutral-200 p-5 animate-card-enter hover-lift"
+          style={{ animationDelay: '120ms' }}
+        >
           <p className="text-sm font-semibold text-neutral-600">
             Persentase saran dijalankan
           </p>
@@ -219,7 +228,10 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ blocks, logs }) => {
       </section>
 
       {/* Visual distribution bar */}
-      <section className="bg-white rounded-2xl border border-neutral-200 p-5 sm:p-6">
+      <section
+        className="bg-white rounded-2xl border border-neutral-200 p-5 sm:p-6 animate-card-enter"
+        style={{ animationDelay: '160ms' }}
+      >
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
           <h2 className="text-base font-bold text-ink">
             Proporsi Kondisi Muka Air ({idealDaysStats.subtitle})
@@ -233,17 +245,17 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ blocks, logs }) => {
         <div className="w-full h-5 rounded-xl overflow-hidden flex bg-neutral-100 border border-neutral-200">
           <div
             style={{ width: `${idealDaysStats.idealPct}%` }}
-            className="bg-[#22c55e] h-full transition-all"
+            className="bg-[#22c55e] h-full animate-bar-grow"
             title={`Ideal ${idealDaysStats.idealPct}%`}
           />
           <div
-            style={{ width: `${idealDaysStats.dryPct}%` }}
-            className="bg-[#ef4444] h-full transition-all"
+            style={{ width: `${idealDaysStats.dryPct}%`, animationDelay: '100ms' }}
+            className="bg-[#ef4444] h-full animate-bar-grow"
             title={`Kering ${idealDaysStats.dryPct}%`}
           />
           <div
-            style={{ width: `${idealDaysStats.wetPct}%` }}
-            className="bg-[#3b82f6] h-full transition-all"
+            style={{ width: `${idealDaysStats.wetPct}%`, animationDelay: '180ms' }}
+            className="bg-[#3b82f6] h-full animate-bar-grow"
             title={`Basah ${idealDaysStats.wetPct}%`}
           />
         </div>

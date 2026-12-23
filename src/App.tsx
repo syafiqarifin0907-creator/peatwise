@@ -300,10 +300,10 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => navigateTo(item.id)}
-                className={`w-full min-h-[46px] px-4 py-2.5 rounded-xl flex items-center gap-3 text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`w-full min-h-[46px] px-4 py-2.5 rounded-xl flex items-center gap-3 text-sm font-semibold transition-all duration-150 active:scale-[0.98] cursor-pointer whitespace-nowrap ${
                   active
-                    ? 'bg-white text-forest'
-                    : 'text-white/85 hover:bg-white/10 hover:text-white'
+                    ? 'bg-white text-forest shadow-sm'
+                    : 'text-white/85 hover:bg-white/10 hover:text-white hover:translate-x-0.5'
                 }`}
               >
                 <Icon size={19} aria-hidden={true} />
@@ -371,7 +371,10 @@ export default function App() {
 
       {/* Main Content */}
       <main className="flex-1 min-w-0 px-3.5 py-5 sm:px-6 sm:py-7 lg:px-8 xl:px-10 lg:py-8 pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:pb-10">
-        <div className="w-full max-w-7xl mx-auto">
+        <div
+          key={`${view}-${view === 'detail_blok' || view === 'rekomendasi' ? selectedBlockId : 'page'}`}
+          className="w-full max-w-7xl mx-auto animate-page-enter"
+        >
           {view === 'beranda' && (
             <DashboardView
               villageName={state.villageName}
@@ -477,11 +480,15 @@ export default function App() {
               key={item.id}
               type="button"
               onClick={() => navigateTo(item.id)}
-              className={`flex flex-col items-center justify-center gap-1 py-2 text-[10px] sm:text-[11px] font-semibold transition-colors cursor-pointer min-h-[56px] ${
+              className={`flex flex-col items-center justify-center gap-1 py-2 text-[10px] sm:text-[11px] font-semibold transition-all duration-150 active:scale-95 cursor-pointer min-h-[56px] ${
                 active ? 'text-forest' : 'text-neutral-500 hover:text-ink'
               }`}
             >
-              <Icon size={19} aria-hidden={true} />
+              <Icon
+                size={19}
+                aria-hidden={true}
+                className={`transition-transform duration-150 ${active ? '-translate-y-0.5 scale-110' : ''}`}
+              />
               <span className="truncate max-w-full px-1">{item.label}</span>
             </button>
           );
@@ -493,7 +500,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 lg:bottom-6 right-4 left-4 sm:left-auto z-50 max-w-sm bg-ink text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium"
+          className="fixed bottom-20 lg:bottom-6 right-4 left-4 sm:left-auto z-50 max-w-sm bg-ink text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium animate-toast-in"
         >
           <CheckCircle2 size={18} className="text-[#86efac] shrink-0" aria-hidden="true" />
           <span>{toast}</span>

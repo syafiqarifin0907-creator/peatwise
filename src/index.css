@@ -51,6 +51,150 @@
   }
 }
 
+@keyframes pw-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pw-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pw-modal-backdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pw-modal-panel {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pw-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pw-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pw-line-draw {
+  from {
+    stroke-dashoffset: 1200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pw-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pw-water-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(1.1px);
+  }
+}
+
+@layer utilities {
+  .animate-page-enter {
+    animation: pw-page-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-card-enter {
+    animation: pw-card-enter 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-modal-backdrop {
+    animation: pw-modal-backdrop 180ms ease-out both;
+  }
+
+  .animate-modal-panel {
+    animation: pw-modal-panel 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-toast-in {
+    animation: pw-toast-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-bar-grow {
+    transform-origin: left center;
+    animation: pw-bar-grow 580ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-line-draw {
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+    animation: pw-line-draw 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-pred-fade {
+    opacity: 0;
+    animation: pw-fade-in 420ms ease-out 520ms forwards;
+  }
+
+  .animate-water-bob {
+    animation: pw-water-bob 3.6s ease-in-out infinite;
+  }
+
+  .hover-lift {
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -10px rgba(27, 67, 50, 0.18);
+  }
+
+  .hover-lift:active {
+    transform: translateY(0px) scale(0.985);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

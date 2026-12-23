@@ -473,7 +473,7 @@ export const RecommendationView: React.FC<RecommendationViewProps> = ({
           {showPostponePanel && (
             <form
               onSubmit={handlePostponeSubmit}
-              className="p-4 rounded-xl bg-warn-bg border border-warn-border space-y-3"
+              className="p-4 rounded-xl bg-warn-bg border border-warn-border space-y-3 animate-card-enter"
             >
               <label
                 htmlFor="postpone-reason"
@@ -568,12 +568,12 @@ export const RecommendationView: React.FC<RecommendationViewProps> = ({
       {/* FRAME 05: Dialog Konfirmasi Kirim */}
       {showConfirmModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px] animate-modal-backdrop"
           role="dialog"
           aria-modal="true"
           aria-labelledby="confirm-send-title"
         >
-          <div className="w-full max-w-md bg-white rounded-2xl border border-neutral-200 p-6 shadow-xl space-y-4">
+          <div className="w-full max-w-md bg-white rounded-2xl border border-neutral-200 p-6 shadow-xl space-y-4 animate-modal-panel">
             <h2
               id="confirm-send-title"
               className="text-xl font-bold text-ink"

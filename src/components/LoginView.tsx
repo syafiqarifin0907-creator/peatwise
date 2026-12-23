@@ -33,32 +33,43 @@ export const LoginView: React.FC<LoginViewProps> = ({ accounts, onLogin }) => {
       {/* Left identity panel (desktop full height, mobile compact banner) */}
       <div className="bg-forest text-white lg:col-span-5 xl:col-span-5 px-6 py-8 lg:px-12 lg:py-12 flex flex-col justify-between">
         <div>
-          <PeatwiseLogo variant="light" size="lg" />
-          <h1 className="mt-8 lg:mt-14 text-3xl lg:text-4xl font-bold tracking-tight leading-tight text-balance">
+          <div className="animate-card-enter" style={{ animationDelay: '0ms' }}>
+            <PeatwiseLogo variant="light" size="lg" />
+          </div>
+          <h1
+            className="mt-8 lg:mt-14 text-3xl lg:text-4xl font-bold tracking-tight leading-tight text-balance animate-card-enter"
+            style={{ animationDelay: '70ms' }}
+          >
             Selamat Datang
           </h1>
-          <p className="mt-3 text-base lg:text-lg text-white/85 max-w-md leading-relaxed">
+          <p
+            className="mt-3 text-base lg:text-lg text-white/85 max-w-md leading-relaxed animate-card-enter"
+            style={{ animationDelay: '130ms' }}
+          >
             Pantau air, lindungi gambut.
           </p>
 
-          <div className="hidden lg:block mt-12 pt-8 border-t border-white/15">
+          <div
+            className="hidden lg:block mt-12 pt-8 border-t border-white/15 animate-card-enter"
+            style={{ animationDelay: '190ms' }}
+          >
             <p className="text-sm font-semibold text-white/90 mb-4">
               Alur kerja pemantauan desa
             </p>
             <ol className="space-y-3 text-sm text-white/80 leading-relaxed">
-              <li className="flex gap-3">
+              <li className="flex gap-3 transition-transform duration-150 hover:translate-x-1">
                 <span className="font-mono text-white/60 tabular-nums">01</span>
                 <span>Data sensor, BMKG, penakar hujan, dan satelit masuk otomatis.</span>
               </li>
-              <li className="flex gap-3">
+              <li className="flex gap-3 transition-transform duration-150 hover:translate-x-1">
                 <span className="font-mono text-white/60 tabular-nums">02</span>
                 <span>Sistem memprediksi muka air 3 hari ke depan dan menyusun draf saran.</span>
               </li>
-              <li className="flex gap-3">
+              <li className="flex gap-3 transition-transform duration-150 hover:translate-x-1">
                 <span className="font-mono text-white/60 tabular-nums">03</span>
                 <span>Penyuluh atau ketua kelompok memeriksa lalu mengirim pesan WhatsApp/SMS ke petani.</span>
               </li>
-              <li className="flex gap-3">
+              <li className="flex gap-3 transition-transform duration-150 hover:translate-x-1">
                 <span className="font-mono text-white/60 tabular-nums">04</span>
                 <span>Hasil pengecekan lapangan dicatat untuk evaluasi dan perbaikan prediksi.</span>
               </li>
@@ -73,7 +84,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ accounts, onLogin }) => {
 
       {/* Right login form panel */}
       <div className="flex-1 lg:col-span-7 xl:col-span-7 flex items-center justify-center p-6 lg:p-12">
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-md animate-card-enter" style={{ animationDelay: '110ms' }}>
           <div className="bg-white rounded-2xl border border-neutral-200 p-6 sm:p-8 shadow-sm">
             <div className="mb-6">
               <h2 className="text-2xl font-bold text-ink tracking-tight">
@@ -171,7 +182,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ accounts, onLogin }) => {
               </div>
 
               {showForgotInfo && (
-                <div className="p-4 rounded-xl bg-warn-bg border border-warn-border text-warn-fg text-sm leading-relaxed flex gap-2.5">
+                <div className="p-4 rounded-xl bg-warn-bg border border-warn-border text-warn-fg text-sm leading-relaxed flex gap-2.5 animate-card-enter">
                   <Info size={18} className="shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <p className="font-semibold">Hubungi Admin Desa</p>

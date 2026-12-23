@@ -185,7 +185,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* Summary cards: Kering 2, Ideal 5, Basah 1, Tanpa data 1 */}
       <section aria-label="Ringkasan status blok">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {summaryCards.map((card) => {
+          {summaryCards.map((card, idx) => {
             const active = filter === card.key;
             return (
               <button
@@ -195,7 +195,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   setFilter((prev) => (prev === card.key ? 'semua' : card.key))
                 }
                 aria-pressed={active}
-                className={`text-left rounded-2xl border p-4 sm:p-5 transition-all cursor-pointer ${card.bg} ${card.border} ${
+                style={{ animationDelay: `${idx * 45}ms` }}
+                className={`text-left rounded-2xl border p-4 sm:p-5 cursor-pointer animate-card-enter hover-lift ${card.bg} ${card.border} ${
                   active ? 'ring-2 ring-forest ring-offset-2' : 'hover:brightness-[0.98]'
                 }`}
               >
@@ -271,7 +272,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             <div className="grid grid-cols-2 min-[520px]:grid-cols-3 gap-2.5 sm:gap-3.5 relative">
-              {mapBlocks.map((block) => {
+              {mapBlocks.map((block, idx) => {
                 const meta = getBlockStatusMeta(block.status);
                 const dimmed = filter !== 'semua' && block.status !== filter;
 
@@ -280,7 +281,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     key={block.id}
                     type="button"
                     onClick={() => onSelectBlock(block.id)}
-                    className={`group relative rounded-xl border-2 p-2.5 sm:p-4 min-h-[112px] sm:min-h-[132px] text-left flex flex-col justify-between transition-all cursor-pointer ${meta.mapBgClass} ${meta.mapHoverClass} ${
+                    style={{ animationDelay: `${100 + idx * 35}ms` }}
+                    className={`group relative rounded-xl border-2 p-2.5 sm:p-4 min-h-[112px] sm:min-h-[132px] text-left flex flex-col justify-between cursor-pointer animate-card-enter hover-lift ${meta.mapBgClass} ${meta.mapHoverClass} ${
                       dimmed ? 'opacity-30' : 'opacity-100'
                     }`}
                   >
@@ -367,7 +369,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           <div className="divide-y divide-neutral-200">
-            {actionItems.map((item) => {
+            {actionItems.map((item, idx) => {
               const Icon =
                 item.tone === 'warn'
                   ? AlertTriangle
@@ -378,7 +380,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   : AlertTriangle;
 
               return (
-                <div key={item.id} className="py-3.5 first:pt-1 last:pb-1">
+                <div
+                  key={item.id}
+                  style={{ animationDelay: `${160 + idx * 55}ms` }}
+                  className="py-3.5 first:pt-1 last:pb-1 animate-card-enter"
+                >
                   <button
                     type="button"
                     onClick={() => onSelectBlock(item.blockId)}

@@ -265,6 +265,7 @@ export const WaterLevelChart: React.FC<WaterLevelChartProps> = ({
                 strokeWidth="2.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                className="animate-line-draw"
               />
             )}
 
@@ -278,6 +279,7 @@ export const WaterLevelChart: React.FC<WaterLevelChartProps> = ({
                 strokeDasharray="7 5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                className="animate-pred-fade"
               />
             )}
 
@@ -322,6 +324,8 @@ export const WaterLevelChart: React.FC<WaterLevelChartProps> = ({
                     }
                     stroke={isAboveDry ? '#b91c1c' : '#1b4332'}
                     strokeWidth={pt.isPrediction || isHovered ? 2.2 : 1.5}
+                    className={pt.isPrediction ? 'animate-pred-fade' : ''}
+                    style={{ transition: 'r 140ms ease-out' }}
                   />
 
                   {/* Invisible generous hit target */}
